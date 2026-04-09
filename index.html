@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Santa Maria Meat Market — Premium cuts, Certified Angus Beef, fresh deli meats & cheeses. Located in Santa Maria, CA. Order online for pickup.">
+<meta name="keywords" content="butcher shop Santa Maria, meat market Santa Maria CA, Santa Maria Meat Market, Certified Angus Beef Santa Maria, fresh meat Santa Maria">
+<title>Santa Maria Meat Market | Premium Butcher Shop — Santa Maria, CA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#8B1A1A;
+  --red-light:#B22222;
+  --red-dark:#5C0F0F;
+  --cream:#F9F4ED;
+  --cream-dark:#EDE5D8;
+  --charcoal:#1C1C1C;
+  --charcoal-mid:#2E2E2E;
+  --tan:#C4A882;
+  --white:#FFFFFF;
+  --gray:#6B6B6B;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--charcoal);overflow-x:hidden}
+
+/* ── NAV ─────────────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(28,28,28,0.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(196,168,130,0.2)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:72px}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo-icon{width:44px;height:44px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.nav-logo-text{display:flex;flex-direction:column}
+.nav-logo-text span:first-child{font-family:'Playfair Display',serif;color:var(--white);font-size:16px;font-weight:700;line-height:1.1}
+.nav-logo-text span:last-child{color:var(--tan);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.5px;transition:color 0.2s}
+.nav-links a:hover{color:var(--tan)}
+.nav-cta{background:var(--red);color:var(--white);padding:10px 20px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.5px;transition:background 0.2s;white-space:nowrap}
+.nav-cta:hover{background:var(--red-light)}
+.nav-phone{color:var(--tan);font-size:13px;font-weight:500}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--white);transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:var(--charcoal);padding:24px;z-index:999;border-bottom:1px solid rgba(196,168,130,0.2)}
+.mobile-menu a{display:block;color:var(--white);text-decoration:none;padding:12px 0;font-size:15px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.mobile-menu a:last-child{border:none;margin-top:12px;background:var(--red);text-align:center;border-radius:6px;padding:14px}
+.mobile-menu.open{display:block}
+
+/* ── HERO ────────────────────────────────────────────── */
+.hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=1800&q=85');background-size:cover;background-position:center}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(28,28,28,0.85) 0%,rgba(139,26,26,0.4) 60%,rgba(28,28,28,0.6) 100%)}
+.hero-content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px;padding-top:72px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(196,168,130,0.15);border:1px solid rgba(196,168,130,0.4);border-radius:100px;padding:6px 16px;margin-bottom:24px}
+.hero-badge span{color:var(--tan);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(44px,6vw,80px);font-weight:800;color:var(--white);line-height:1.05;max-width:700px;margin-bottom:20px}
+.hero h1 em{color:var(--tan);font-style:normal}
+.hero p{color:rgba(255,255,255,0.8);font-size:18px;max-width:500px;line-height:1.6;margin-bottom:36px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:var(--white);padding:16px 32px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0.5px;transition:all 0.2s;display:inline-block}
+.btn-primary:hover{background:var(--red-light);transform:translateY(-1px)}
+.btn-outline{border:2px solid rgba(255,255,255,0.6);color:var(--white);padding:15px 32px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500;transition:all 0.2s;display:inline-block}
+.btn-outline:hover{border-color:var(--tan);color:var(--tan)}
+.hero-stats{display:flex;gap:40px;margin-top:60px;flex-wrap:wrap}
+.hero-stat{text-align:left}
+.hero-stat strong{display:block;font-family:'Playfair Display',serif;font-size:32px;color:var(--white);font-weight:700}
+.hero-stat span{color:rgba(255,255,255,0.6);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+
+/* ── TRUST BAR ───────────────────────────────────────── */
+.trust-bar{background:var(--charcoal);padding:20px 24px;border-bottom:1px solid rgba(196,168,130,0.15)}
+.trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.7);font-size:13px;font-weight:500}
+.trust-item span:first-child{font-size:18px}
+
+/* ── SECTIONS ────────────────────────────────────────── */
+.section{padding:88px 24px}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{color:var(--red);font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,48px);font-weight:700;color:var(--charcoal);line-height:1.15;margin-bottom:16px}
+.section-sub{color:var(--gray);font-size:16px;line-height:1.7;max-width:560px}
+
+/* ── CATEGORIES ──────────────────────────────────────── */
+.cats{background:var(--cream)}
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:48px}
+.cat-card{background:var(--white);border-radius:12px;overflow:hidden;text-decoration:none;transition:all 0.25s;border:1px solid rgba(196,168,130,0.2);text-align:center}
+.cat-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(139,26,26,0.12)}
+.cat-img{width:100%;height:140px;object-fit:cover}
+.cat-name{padding:14px 8px;font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--charcoal)}
+
+/* ── FEATURED CUTS ───────────────────────────────────── */
+.cuts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+.cut-card{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid rgba(196,168,130,0.2);transition:all 0.25s}
+.cut-card:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,0.10)}
+.cut-img{width:100%;height:220px;object-fit:cover}
+.cut-body{padding:18px}
+.cut-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.cut-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--charcoal);margin-bottom:8px}
+.cut-desc{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:14px}
+.cut-footer{display:flex;align-items:center;justify-content:space-between}
+.cut-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--red)}
+.cut-price small{font-family:'Inter',sans-serif;font-size:12px;color:var(--gray);font-weight:400}
+.add-btn{background:var(--charcoal);color:var(--white);border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block}
+.add-btn:hover{background:var(--red)}
+
+/* ── ORDER SECTION ───────────────────────────────────── */
+.order-section{background:var(--charcoal)}
+.order-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:88px 24px}
+.order-text .section-title{color:var(--white)}
+.order-text .section-sub{color:rgba(255,255,255,0.65)}
+.order-steps{margin-top:40px;display:flex;flex-direction:column;gap:24px}
+.order-step{display:flex;align-items:flex-start;gap:16px}
+.step-num{width:36px;height:36px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:14px;flex-shrink:0}
+.step-text strong{display:block;color:var(--white);font-size:15px;margin-bottom:4px}
+.step-text span{color:rgba(255,255,255,0.55);font-size:13px;line-height:1.5}
+.order-form-box{background:var(--white);border-radius:16px;padding:40px;box-shadow:0 24px 64px rgba(0,0,0,0.25)}
+.order-form-box h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--charcoal);margin-bottom:6px}
+.order-form-box p{color:var(--gray);font-size:13px;margin-bottom:28px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--charcoal);margin-bottom:6px;letter-spacing:0.5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:1.5px solid #E0D8CE;border-radius:8px;font-size:14px;font-family:'Inter',sans-serif;color:var(--charcoal);background:var(--cream);transition:border-color 0.2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--red)}
+.form-group textarea{min-height:90px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-submit{width:100%;padding:15px;background:var(--red);color:var(--white);border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;transition:background 0.2s;margin-top:6px}
+.form-submit:hover{background:var(--red-light)}
+.form-note{text-align:center;font-size:11px;color:var(--gray);margin-top:12px}
+
+/* ── ABOUT ───────────────────────────────────────────── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about-imgs img{width:100%;border-radius:12px;object-fit:cover}
+.about-imgs img:first-child{height:280px}
+.about-imgs img:last-child{height:220px;margin-top:40px}
+.about-text{padding-left:20px}
+.about-quote{margin-top:28px;padding:20px 24px;border-left:3px solid var(--red);background:var(--cream);border-radius:0 8px 8px 0}
+.about-quote p{font-family:'Playfair Display',serif;font-style:italic;color:var(--charcoal);font-size:15px;line-height:1.6}
+.about-quote span{display:block;margin-top:8px;font-size:12px;color:var(--gray);font-style:normal}
+.features-list{margin-top:32px;display:flex;flex-direction:column;gap:16px}
+.feature-item{display:flex;align-items:flex-start;gap:12px}
+.feature-icon{width:32px;height:32px;background:rgba(139,26,26,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.feature-item strong{display:block;font-size:14px;font-weight:600;color:var(--charcoal);margin-bottom:2px}
+.feature-item span{font-size:13px;color:var(--gray)}
+
+/* ── DELI SECTION ────────────────────────────────────── */
+.deli-section{background:var(--cream)}
+.deli-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.deli-card{background:var(--white);border-radius:14px;overflow:hidden;display:flex;gap:0;border:1px solid rgba(196,168,130,0.2)}
+.deli-card img{width:140px;height:140px;object-fit:cover;flex-shrink:0}
+.deli-card-body{padding:20px;display:flex;flex-direction:column;justify-content:center}
+.deli-card-body h4{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--charcoal);margin-bottom:6px}
+.deli-card-body p{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:12px}
+.deli-price{font-weight:700;color:var(--red);font-size:15px}
+
+/* ── LOCATION ────────────────────────────────────────── */
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:48px}
+.location-info{display:flex;flex-direction:column;gap:28px}
+.loc-block h4{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--charcoal);margin-bottom:10px}
+.loc-block p,.loc-block a{color:var(--gray);font-size:15px;line-height:1.8;text-decoration:none}
+.loc-block a:hover{color:var(--red)}
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table tr{border-bottom:1px solid var(--cream-dark)}
+.hours-table td{padding:8px 0;font-size:14px;color:var(--gray)}
+.hours-table td:last-child{text-align:right;font-weight:600;color:var(--charcoal)}
+.map-box{border-radius:16px;overflow:hidden;height:380px;background:var(--cream-dark);border:1px solid rgba(196,168,130,0.3)}
+.map-box iframe{width:100%;height:100%;border:none}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer{background:var(--charcoal-mid);border-top:1px solid rgba(196,168,130,0.15)}
+.footer-top{max-width:1200px;margin:0 auto;padding:60px 24px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.footer-brand p{color:rgba(255,255,255,0.55);font-size:13px;line-height:1.8;margin-top:16px;max-width:260px}
+.footer-col h5{color:var(--tan);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.footer-col a{display:block;color:rgba(255,255,255,0.6);text-decoration:none;font-size:13px;margin-bottom:10px;transition:color 0.2s}
+.footer-col a:hover{color:var(--tan)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding:20px 24px;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.footer-bottom p{color:rgba(255,255,255,0.35);font-size:12px}
+.social-links{display:flex;gap:12px}
+.social-link{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;transition:background 0.2s}
+.social-link:hover{background:var(--red)}
+
+/* ── CART TOAST ──────────────────────────────────────── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--charcoal);color:var(--white);padding:14px 20px;border-radius:10px;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:9999;transform:translateY(100px);opacity:0;transition:all 0.35s;display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:1024px){
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .cuts-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta,.nav-phone{display:none}
+  .hamburger{display:flex}
+  .hero h1{font-size:40px}
+  .hero p{font-size:15px}
+  .hero-stats{gap:24px}
+  .about-grid,.location-grid,.order-inner{grid-template-columns:1fr}
+  .about-imgs{grid-template-columns:1fr 1fr}
+  .deli-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .cuts-grid{grid-template-columns:1fr 1fr}
+  .trust-inner{gap:20px}
+  .about-text{padding-left:0}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .order-inner{padding:60px 24px}
+  .map-box{height:280px}
+}
+@media(max-width:480px){
+  .cuts-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column}
+  .btn-primary,.btn-outline{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🛒 Added to your order!</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">🥩</div>
+      <div class="nav-logo-text">
+        <span>Santa Maria Meat Market</span>
+        <span>Est. 1978 · Santa Maria, CA</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#cuts">Our Cuts</a>
+      <a href="#deli">Deli</a>
+      <a href="#about">Our Story</a>
+      <a href="#location">Hours & Location</a>
+      <span class="nav-phone">📞 (805) 354-0213</span>
+    </div>
+    <a href="#order" class="nav-cta">Order Pickup</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#cuts" onclick="closeMobile()">Our Cuts</a>
+  <a href="#deli" onclick="closeMobile()">Deli</a>
+  <a href="#about" onclick="closeMobile()">Our Story</a>
+  <a href="#location" onclick="closeMobile()">Hours & Location</a>
+  <a href="#order" onclick="closeMobile()">🛒 Order Pickup</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span>🏆 Certified Angus Beef · Since 1978</span></div>
+    <h1>Premium Cuts.<br><em>Local Roots.</em><br>Santa Maria.</h1>
+    <p>Your neighborhood butcher shop for hand-cut steaks, fresh deli meats, artisan cheeses, and everything in between.</p>
+    <div class="hero-btns">
+      <a href="#order" class="btn-primary">Order for Pickup →</a>
+      <a href="#cuts" class="btn-outline">View Our Cuts</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>45+</strong><span>Years Serving</span></div>
+      <div class="hero-stat"><strong>100%</strong><span>Certified Angus</span></div>
+      <div class="hero-stat"><strong>700</strong><span>E. Main St.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span>🥩</span><span>Hand-Cut Fresh Daily</span></div>
+    <div class="trust-item"><span>🏆</span><span>Certified Angus Beef</span></div>
+    <div class="trust-item"><span>📦</span><span>Order Online, Pick Up In-Store</span></div>
+    <div class="trust-item"><span>🧀</span><span>Premium Deli & Cheeses</span></div>
+    <div class="trust-item"><span>📍</span><span>Santa Maria, CA</span></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section cats" id="shop">
+  <div class="section-inner">
+    <div class="section-label">Shop By Category</div>
+    <div class="section-title">Find Your Perfect Cut</div>
+    <div class="cat-grid">
+      <a href="#cuts" class="cat-card">
+        <img class="cat-img" src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&q=80" alt="Beef cuts">
+        <div class="cat-name">🐄 Beef</div>
+      </a>
+      <a href="#cuts" class="cat-card">
+        <img class="cat-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80" alt="Pork">
+        <div class="cat-name">🐷 Pork</div>
+      </a>
+      <a href="#cuts" class="cat-card">
+        <img class="cat-img" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&q=80" alt="Lamb">
+        <div class="cat-name">🐑 Lamb</div>
+      </a>
+      <a href="#cuts" class="cat-card">
+        <img class="cat-img" src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400&q=80" alt="Poultry">
+        <div class="cat-name">🍗 Poultry</div>
+      </a>
+      <a href="#cuts" class="cat-card">
+        <img class="cat-img" src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&q=80" alt="Seafood">
+        <div class="cat-name">🦐 Seafood</div>
+      </a>
+      <a href="#deli" class="cat-card">
+        <img class="cat-img" src="https://images.unsplash.com/photo-1621881286673-2bde7e0e5b42?w=400&q=80" alt="Deli">
+        <div class="cat-name">🧀 Deli</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CUTS -->
+<section class="section" id="cuts">
+  <div class="section-inner">
+    <div class="section-label">Hand-Cut Daily</div>
+    <div class="section-title">Featured Cuts</div>
+    <div class="section-sub">Every cut is hand-selected and trimmed fresh. Certified Angus Beef — the best eating experience every time.</div>
+    <div class="cuts-grid">
+
+      <div class="cut-card">
+        <img class="cut-img" src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=600&q=80" alt="Ribeye">
+        <div class="cut-body">
+          <div class="cut-label">Beef · Certified Angus</div>
+          <div class="cut-name">Bone-In Ribeye</div>
+          <div class="cut-desc">Richly marbled, bold flavor. Our most popular cut — perfect for the grill.</div>
+          <div class="cut-footer">
+            <div class="cut-price">$28<small>/lb</small></div>
+            <button class="add-btn" onclick="addToOrder('Bone-In Ribeye')">Add to Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cut-card">
+        <img class="cut-img" src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80" alt="Filet Mignon">
+        <div class="cut-body">
+          <div class="cut-label">Beef · Prime</div>
+          <div class="cut-name">Filet Mignon</div>
+          <div class="cut-desc">The most tender cut on the animal. Buttery, lean, and exceptional for any occasion.</div>
+          <div class="cut-footer">
+            <div class="cut-price">$42<small>/lb</small></div>
+            <button class="add-btn" onclick="addToOrder('Filet Mignon')">Add to Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cut-card">
+        <img class="cut-img" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="T-Bone">
+        <div class="cut-body">
+          <div class="cut-label">Beef · Certified Angus</div>
+          <div class="cut-name">T-Bone Steak</div>
+          <div class="cut-desc">Two cuts in one — strip and tenderloin, separated by the bone. A true classic.</div>
+          <div class="cut-footer">
+            <div class="cut-price">$24<small>/lb</small></div>
+            <button class="add-btn" onclick="addToOrder('T-Bone Steak')">Add to Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cut-card">
+        <img class="cut-img" src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=600&q=80" alt="New York Strip">
+        <div class="cut-body">
+          <div class="cut-label">Beef · Certified Angus</div>
+          <div class="cut-name">New York Strip</div>
+          <div class="cut-desc">Bold, beefy flavor with just the right amount of marbling. A steakhouse staple.</div>
+          <div class="cut-footer">
+            <div class="cut-price">$26<small>/lb</small></div>
+            <button class="add-btn" onclick="addToOrder('New York Strip')">Add to Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cut-card">
+        <img class="cut-img" src="https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?w=600&q=80" alt="Pork Ribs">
+        <div class="cut-body">
+          <div class="cut-label">Pork · Fresh</div>
+          <div class="cut-name">Baby Back Ribs</div>
+          <div class="cut-desc">Tender, meaty, and made for slow smoking. Fall-off-the-bone perfection.</div>
+          <div class="cut-footer">
+            <div class="cut-price">$12<small>/lb</small></div>
+            <button class="add-btn" onclick="addToOrder('Baby Back Ribs')">Add to Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cut-card">
+        <img class="cut-img" src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&q=80" alt="Ground Beef">
+        <div class="cut-body">
+          <div class="cut-label">Beef · Fresh Ground</div>
+          <div class="cut-name">House Ground Beef</div>
+          <div class="cut-desc">Ground fresh daily from Certified Angus Beef trim. 80/20 blend — perfect for burgers.</div>
+          <div class="cut-footer">
+            <div class="cut-price">$8<small>/lb</small></div>
+            <button class="add-btn" onclick="addToOrder('House Ground Beef')">Add to Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cut-card">
+        <img class="cut-img" src="https://images.unsplash.com/photo-1598103442097-8b74394b95c3?w=600&q=80" alt="Lamb Chops">
+        <div class="cut-body">
+          <div class="cut-label">Lamb · Fresh</div>
+          <div class="cut-name">Lamb Loin Chops</div>
+          <div class="cut-desc">Delicate and flavorful. A restaurant-quality cut at your dinner table.</div>
+          <div class="cut-footer">
+            <div class="cut-price">$22<small>/lb</small></div>
+            <button class="add-btn" onclick="addToOrder('Lamb Loin Chops')">Add to Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cut-card">
+        <img class="cut-img" src="https://images.unsplash.com/photo-1601247387326-f8bcb5a234d4?w=600&q=80" alt="Tri-Tip">
+        <div class="cut-body">
+          <div class="cut-label">Beef · Santa Maria Style</div>
+          <div class="cut-name">Tri-Tip Roast</div>
+          <div class="cut-desc">The signature Santa Maria BBQ cut. We do it right — seasoned or plain, your choice.</div>
+          <div class="cut-footer">
+            <div class="cut-price">$16<small>/lb</small></div>
+            <button class="add-btn" onclick="addToOrder('Tri-Tip Roast')">Add to Order</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section class="order-section" id="order">
+  <div class="order-inner">
+    <div class="order-text">
+      <div class="section-label" style="color:var(--tan)">Online Ordering</div>
+      <div class="section-title">Order Ahead.<br>Pick Up Fresh.</div>
+      <div class="section-sub">Skip the wait. Place your order online and we'll have it ready for pickup. Pay in-store with cash, card, or Square.</div>
+      <div class="order-steps">
+        <div class="order-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Tell us what you need</strong><span>List your cuts, quantities, and any special prep requests.</span></div>
+        </div>
+        <div class="order-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>We'll confirm your order</strong><span>We'll call or text to confirm your pickup time — usually same day.</span></div>
+        </div>
+        <div class="order-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Pick up fresh</strong><span>Come in at your time, your order is cut and packed, ready to go.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="order-form-box">
+      <h3>Place a Pickup Order</h3>
+      <p>We'll call to confirm within 2 hours during business hours.</p>
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Carlos" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Sandoval" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(805) 555-0000" required>
+        </div>
+        <div class="form-group">
+          <label>Pickup Date</label>
+          <input type="date" required id="pickupDate">
+        </div>
+        <div class="form-group">
+          <label>What would you like to order?</label>
+          <textarea placeholder="e.g. 2 lbs Ribeye, 1 lb Ground Beef, 1 rack Baby Back Ribs... Include any special requests (thickness, trim, seasoning)" required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Submit Pickup Order →</button>
+        <p class="form-note">📞 We'll call (805) 354-0213 to confirm. No payment required online.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- DELI -->
+<section class="section deli-section" id="deli">
+  <div class="section-inner">
+    <div class="section-label">From Our Deli Case</div>
+    <div class="section-title">Premium Deli & Cheeses</div>
+    <div class="section-sub">High-end deli meats and artisan cheeses — sliced to order, the way it should be.</div>
+    <div class="deli-grid">
+      <div class="deli-card">
+        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=300&q=80" alt="Prosciutto">
+        <div class="deli-card-body">
+          <h4>Imported Prosciutto di Parma</h4>
+          <p>Aged 18 months, paper-thin slices. The best you'll find in Santa Maria.</p>
+          <div class="deli-price">$18/lb</div>
+        </div>
+      </div>
+      <div class="deli-card">
+        <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=300&q=80" alt="Salami">
+        <div class="deli-card-body">
+          <h4>Genoa Salami</h4>
+          <p>Traditional Italian dry-cured salami. Rich, peppery, and perfectly sliced.</p>
+          <div class="deli-price">$12/lb</div>
+        </div>
+      </div>
+      <div class="deli-card">
+        <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=300&q=80" alt="Cheese">
+        <div class="deli-card-body">
+          <h4>Aged Cheddar & Gouda</h4>
+          <p>A rotating selection of domestic and imported artisan cheeses, sliced or wedge.</p>
+          <div class="deli-price">From $10/lb</div>
+        </div>
+      </div>
+      <div class="deli-card">
+        <img src="https://images.unsplash.com/photo-1624727828489-a1e03b79bba8?w=300&q=80" alt="Turkey">
+        <div class="deli-card-body">
+          <h4>Roasted Turkey Breast</h4>
+          <p>Slow-roasted in-house. Nothing processed — real meat, real flavor.</p>
+          <div class="deli-price">$11/lb</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-imgs">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80" alt="Butcher at work">
+        <img src="https://images.unsplash.com/photo-1585631693636-c138ac10d7b7?w=600&q=80" alt="Meat display case">
+      </div>
+      <div class="about-text">
+        <div class="section-label">Our Story</div>
+        <div class="section-title">Santa Maria's Neighborhood Butcher</div>
+        <div class="section-sub">We've been serving Santa Maria since 1978 — hand-cutting premium meats, building relationships, and making sure every family walks out with exactly what they need.</div>
+        <div class="about-quote">
+          <p>"Life happens around the kitchen table. Let us help make your special meals stress-free and memorable."</p>
+          <span>— Tim Woodbury, Founder</span>
+        </div>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon">🏆</div>
+            <div><strong>Certified Angus Beef</strong><span>Only the top tier of Angus genetics — consistently superior taste and tenderness.</span></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔪</div>
+            <div><strong>Cut to Order</strong><span>Tell us the thickness, the trim, the weight — we cut it fresh while you wait.</span></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🤝</div>
+            <div><strong>Trusted Since 1978</strong><span>Three generations of Santa Maria families have trusted us with their dinners.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section" id="location" style="background:var(--cream)">
+  <div class="section-inner">
+    <div class="section-label">Find Us</div>
+    <div class="section-title">Hours & Location</div>
+    <div class="location-grid">
+      <div class="location-info">
+        <div class="loc-block">
+          <h4>📍 Address</h4>
+          <p>700 E. Main St., Suite 104<br>Santa Maria, CA 93454</p>
+          <a href="https://maps.google.com/?q=700+E+Main+St+Santa+Maria+CA+93454" target="_blank" style="color:var(--red);font-size:13px;font-weight:600;margin-top:6px;display:inline-block">Get Directions →</a>
+        </div>
+        <div class="loc-block">
+          <h4>🕐 Hours</h4>
+          <table class="hours-table">
+            <tr><td>Monday – Saturday</td><td>10:00 AM – 6:00 PM</td></tr>
+            <tr><td>Sunday</td><td>10:00 AM – 4:00 PM</td></tr>
+          </table>
+        </div>
+        <div class="loc-block">
+          <h4>📞 Contact</h4>
+          <a href="tel:+18053540213">(805) 354-0213</a>
+        </div>
+        <div class="loc-block">
+          <h4>📱 Follow Us</h4>
+          <div style="display:flex;gap:12px;margin-top:8px">
+            <a href="#" style="background:var(--red);color:white;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600">Facebook</a>
+            <a href="#" style="background:var(--charcoal);color:white;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="map-box">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3311.6!2d-120.435!3d34.952!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80ece0e1b0e0e0e0%3A0x0!2s700+E+Main+St%2C+Santa+Maria%2C+CA+93454!5e0!3m2!1sen!2sus!4v1234567890" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none">
+        <div class="nav-logo-icon">🥩</div>
+        <div class="nav-logo-text">
+          <span>Santa Maria Meat Market</span>
+          <span>Est. 1978 · Santa Maria, CA</span>
+        </div>
+      </a>
+      <p>Your neighborhood butcher shop for premium hand-cut meats, artisan deli, and fresh cheeses. Serving Santa Maria since 1978.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <a href="#cuts">Beef</a>
+      <a href="#cuts">Pork</a>
+      <a href="#cuts">Lamb</a>
+      <a href="#cuts">Poultry</a>
+      <a href="#deli">Deli & Cheese</a>
+    </div>
+    <div class="footer-col">
+      <h5>Visit</h5>
+      <a href="#location">700 E. Main St., Ste 104</a>
+      <a href="#location">Santa Maria, CA 93454</a>
+      <a href="tel:+18053540213">(805) 354-0213</a>
+      <a href="#location">Mon–Sat: 10am–6pm</a>
+      <a href="#location">Sun: 10am–4pm</a>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <a href="#order">Order Pickup</a>
+      <a href="#about">Our Story</a>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Santa Maria Meat Market. All rights reserved. | 700 E. Main St., Santa Maria, CA 93454</p>
+    <div class="social-links">
+      <a href="#" class="social-link">📘</a>
+      <a href="#" class="social-link">📸</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+function closeMobile(){ mobileMenu.classList.remove('open'); }
+
+// Set min date for pickup
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('pickupDate').min = today;
+
+// Add to order toast
+function addToOrder(item) {
+  const toast = document.getElementById('toast');
+  toast.textContent = '🛒 ' + item + ' added to your order!';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2800);
+  document.getElementById('order').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+// Order form submit
+function submitOrder(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = '✅ Order Received! We\'ll call to confirm.';
+  btn.style.background = '#22c55e';
+  btn.disabled = true;
+  // TODO: Connect to Square or email backend
+}
+</script>
+</body>
+</html>
